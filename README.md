@@ -257,9 +257,14 @@ automatically (in-cluster, pointing at this repo).
 Pi-hole binds DNS on port 53 of the SSD node, following the host-network pattern used by Plex.
 Point LAN clients or your router's upstream DNS at that node's IP. Its admin UI is routed through
 Traefik at `https://dns.local`; the Pi-hole web server uses port 8082 on the node to avoid
-conflicting with Traefik's port 80. Pi-hole generates an initial admin password and prints it in
-the pod logs; retrieve it with `kubectl logs deployment/pihole-deployment`, then set your own
-password through the web UI.
+conflicting with Traefik's port 80. Set the admin password interactively in the running pod:
+
+```bash
+kubectl exec -it deployment/pihole-deployment -- pihole setpassword
+```
+
+Follow the prompt, then sign in at `https://dns.local`. The password is stored in Pi-hole's
+persistent data directory and survives pod restarts.
 
 ---
 
