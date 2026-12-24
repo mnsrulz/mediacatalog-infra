@@ -12,6 +12,7 @@ spec:
     - n8n.local
     - s3.local
     - plex.local
+    - dns.local
     - mzworker.local
     - duckdb.local
     - streamer.local
@@ -67,6 +68,16 @@ spec:
                 name: plex-service
                 port:
                   number: 32400
+    - host: dns.local
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: pihole-service
+                port:
+                  number: 80
     - host: mzworker.local
       http:
         paths:

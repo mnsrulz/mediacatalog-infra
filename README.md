@@ -52,6 +52,7 @@ domains and by path for legacy prefixes.
 | `argocd.local` | ArgoCD | GitOps UI |
 | `argo.local` | Argo Workflows | Workflow engine UI |
 | `plex.local` | Plex | Media server (rclone fuse mount) |
+| `dns.local` | Pi-hole | Network-wide DNS filtering and admin UI |
 | `s3.local` | SeaweedFS | S3-compatible object store |
 | `n8n.local` | n8n | Workflow automation |
 | `resume.local` | Reactive Resume | Resume builder |
@@ -146,8 +147,11 @@ kubectl apply -n argo -f \
 brew install mkcert
 mkcert -install
 mkcert argocd.local argo.local immich.local resume.local n8n.local \
-        s3.local plex.local mzworker.local duckdb.local
+        s3.local plex.local dns.local mzworker.local duckdb.local
 ```
+
+If adding `dns.local` to an existing setup, regenerate the certificate with this hostname and
+replace the `wildcard-local-tls` secret in each namespace.
 
 Install the CA on iPhone:
 ```bash
@@ -249,6 +253,13 @@ kubectl edit secret mediacatalogworker
 
 The `app01/` directory contains all manifests. Push changes to git and ArgoCD will sync
 automatically (in-cluster, pointing at this repo).
+
+Pi-hole binds DNS on port 53 of the SSD node, following the host-network pattern used by Plex.
+Point LAN clients or your router's upstream DNS at that node's IP. Its admin UI is routed through
+Traefik at `https://dns.local`; the Pi-hole web server uses port 8082 on the node to avoid
+conflicting with Traefik's port 80. Pi-hole generates an initial admin password and prints it in
+the pod logs; retrieve it with `kubectl logs deployment/pihole-deployment`, then set your own
+password through the web UI.
 
 ---
 
