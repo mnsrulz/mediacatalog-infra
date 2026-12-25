@@ -1,6 +1,6 @@
 FROM rclone/rclone:v1.72-stable AS rclone
 
-FROM lscr.io/linuxserver/plex:1.43.5
+FROM lscr.io/linuxserver/plex:1.43.6
 
 COPY --from=rclone /usr/local/bin/rclone /usr/bin/rclone
 

@@ -255,9 +255,13 @@ The `app01/` directory contains all manifests. Push changes to git and ArgoCD wi
 automatically (in-cluster, pointing at this repo).
 
 Pi-hole binds DNS on port 53 of the SSD node, following the host-network pattern used by Plex.
-Point LAN clients or your router's upstream DNS at that node's IP. Its admin UI is routed through
-Traefik at `https://dns.local`; the Pi-hole web server uses port 8082 on the node to avoid
-conflicting with Traefik's port 80. Set the admin password interactively in the running pod:
+For LAN-wide filtering, set your router's LAN/DHCP IPv4 DNS server to the Pi-hole node IP and leave
+the secondary DNS blank; a public secondary resolver can bypass Pi-hole. Its admin UI is routed
+through Traefik at `https://dns.local`; the Pi-hole web server uses port 8082 on the node to avoid
+conflicting with Traefik's port 80. The current deployment listens on IPv4 only, so clients may
+bypass Pi-hole if the router advertises an ISP IPv6 DNS server. Configure IPv6 DNS only after
+Pi-hole has a stable global IPv6 address and IPv6 listener, or disable IPv6 DNS advertisements if
+your router supports it. Set the admin password interactively in the running pod:
 
 ```bash
 kubectl exec -it deployment/pihole-deployment -- pihole setpassword
