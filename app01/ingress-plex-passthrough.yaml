@@ -7,8 +7,10 @@ spec:
   entryPoints:
     - websecure
   routes:
-    - match: HostSNIRegexp(`^([0-9]+-)+\\.[a-f0-9]+\\.plex\\.direct$`)
+    - match: HostSNIRegexp(`^[0-9]+(-[0-9]+)*\.[a-f0-9]+\.plex\.direct$`)
       priority: 10000
       services:
         - name: plex-service
           port: 32400
+  tls:
+    passthrough: true
