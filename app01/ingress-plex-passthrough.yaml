@@ -1,0 +1,14 @@
+---
+apiVersion: traefik.io/v1alpha1
+kind: IngressRouteTCP
+metadata:
+  name: plex-direct-passthrough
+spec:
+  entryPoints:
+    - websecure
+  routes:
+    - match: HostSNIRegexp(`^([0-9]+-)+\\.[a-f0-9]+\\.plex\\.direct$`)
+      priority: 100
+      services:
+        - name: plex-service
+          port: 32400
