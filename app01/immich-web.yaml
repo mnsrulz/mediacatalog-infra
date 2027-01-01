@@ -35,6 +35,10 @@ spec:
           hostPath:
             path: /tmp/rclone-immich-cache
             type: DirectoryOrCreate
+        - name: immich-cache
+          hostPath:
+            path: /tmp/immich-cache
+            type: DirectoryOrCreate
         - name: media
           hostPath:
             path: /media
@@ -78,8 +82,8 @@ spec:
         #     - mountPath: /mnt/cache
         #       name: rclone-cache
         - name: immich
-          image: ghcr.io/mnsrulz/immich-rclone:latest ## custom image with rclone and immich-server combined
-          # image: ghcr.io/immich-app/immich-server:v2.3.1 
+          image: ghcr.io/mnsrulz/immich-rclone:latest ## custom image with rclone and immich-server combined (built from immich-rclone/Dockerfile)
+          # image: ghcr.io/immich-app/immich-server:v4.0.1
           args: ## NEED TO MOUNT RCLONE FIRST in minimal cache mode (to avoid MEMORY issues) AND THEN START IMMICH SERVER
           - |
             echo "Mounting and starting Immich Server..."
@@ -132,6 +136,8 @@ spec:
               subPath: rclone.conf
             - mountPath: /mnt/cache
               name: rclone-cache
+            - mountPath: /cache
+              name: immich-cache
             - mountPath: /mnt/media
               name: media
               readOnly: true
